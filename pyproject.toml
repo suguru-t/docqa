@@ -1,0 +1,16 @@
+[project]
+name = "docqa"
+version = "0.1.0"
+description = "文書をアップロードして、その内容についてLLMに質問できるDjangoアプリ"
+requires-python = ">=3.13"
+dependencies = [
+    "django>=6.1,<6.2",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+# このプロジェクトはWebアプリで、配布用のパッケージではない
+[tool.setuptools]
+py-modules = []
