@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # このプロジェクトのアプリ
     'accounts',
+    'documents',
 ]
 
 MIDDLEWARE = [
@@ -140,6 +141,10 @@ LOGOUT_REDIRECT_URL = 'login'
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+
+
+# アップロードされたファイルの保存先
+MEDIA_ROOT = BASE_DIR / 'media'
 
 
 # Email
