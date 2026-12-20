@@ -38,7 +38,7 @@ Djangoの学習と、ポートフォリオとしての公開を目的とする�
 | 依存管理 | `pyproject.toml` |
 | 設定値 | 環境変数。手元では `.env` から読む |
 | 言語と時刻 | 表示は日本語（`LANGUAGE_CODE = 'ja'`）、日本時間（`TIME_ZONE = 'Asia/Tokyo'`）。DBにはUTCで保存する |
-| LLM | 提供元は未定。手順4で作者に確認する |
+| LLM | Google の Gemini。公式ライブラリ `google-genai` で呼ぶ。モデルは設定値（既定は `gemini-3.5-flash-lite`） |
 
 ## 4. ディレクトリ構成
 
@@ -150,8 +150,8 @@ def generate(system: str, messages: list[dict]) -> str:
     """messages は {"role": "user" | "assistant", "content": str} のリスト。"""
 ```
 
-- 環境変数 `LLM_BACKEND` が `fake` のときは固定の文字列を返す。手順3とテストではこれを使う
-- 本物のAPIを呼ぶ実装は手順4で追加する
+- 環境変数 `LLM_BACKEND` が `fake` のときは固定の文字列を返す。テストではこれを使う
+- `LLM_BACKEND` が `gemini` のときは Gemini を呼ぶ。送った内容は Google 側に会話として保存しない（`store=False`）
 - タイムアウトを設定し、失敗したときは独自の例外 `LLMError` を投げる。ビューはそれを受けて画面にエラーを出す
 
 ### 他人のデータを見せない

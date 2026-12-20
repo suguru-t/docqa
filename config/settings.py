@@ -160,6 +160,15 @@ DOCUMENT_MAX_TEXT_CHARS = 50_000
 # 設定し忘れても外部に通信しないよう、何も指定が無ければ 'fake' にする。
 LLM_BACKEND = os.environ.get('LLM_BACKEND', 'fake')
 
+# 本物のLLMを呼ぶときのAPIキー。コードには書かず、環境変数から読む
+LLM_API_KEY = os.environ.get('LLM_API_KEY', '')
+
+# 使うモデルの名前
+LLM_MODEL = os.environ.get('LLM_MODEL', 'gemini-3.5-flash-lite')
+
+# LLMの返事を待つ時間の上限（秒）
+LLM_TIMEOUT_SECONDS = 60
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
