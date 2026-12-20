@@ -155,6 +155,12 @@ DOCUMENT_MAX_UPLOAD_BYTES = 1024 * 1024
 DOCUMENT_MAX_TEXT_CHARS = 50_000
 
 
+# LLM
+# 'fake' のときは、本物のLLMを呼ばずに決まった文章を返す。
+# 設定し忘れても外部に通信しないよう、何も指定が無ければ 'fake' にする。
+LLM_BACKEND = os.environ.get('LLM_BACKEND', 'fake')
+
+
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
