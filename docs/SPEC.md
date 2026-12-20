@@ -168,7 +168,8 @@ def generate(system: str, messages: list[dict]) -> str:
 
 ### 設定と秘密情報
 
-- `SECRET_KEY`、`DEBUG`、`ALLOWED_HOSTS`、`DATABASE_URL`、`LLM_BACKEND`、`LLM_API_KEY` は環境変数から読む
+- `SECRET_KEY`、`DEBUG`、`ALLOWED_HOSTS`、`LLM_BACKEND`、`LLM_API_KEY` は環境変数から読む
+- `DATABASE_URL` は、手順5でインターネット上で動かすときに追加する。それまでは SQLite を使う
 - `.env` は `.gitignore` に入れる。`.env.example` には名前とダミーの値だけを書く
 - APIキーをコード、テスト、コミット履歴に入れない
 
