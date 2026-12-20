@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     # このプロジェクトのアプリ
     'accounts',
     'documents',
+    'chat',
 ]
 
 MIDDLEWARE = [

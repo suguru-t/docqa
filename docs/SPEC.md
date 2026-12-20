@@ -109,7 +109,7 @@ docqa/
 | conversation | ForeignKey(Conversation) | related_name="messages" |
 | role | CharField | choices: user / assistant |
 | content | TextField | |
-| created_at | DateTimeField | auto_now_add。並び順はこの昇順 |
+| created_at | DateTimeField | auto_now_add。並び順はこの昇順。同時刻のときは id の順 |
 
 ## 6. URLと画面
 
