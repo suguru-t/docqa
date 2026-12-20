@@ -1,9 +1,35 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from . import services
 from .forms import DocumentUploadForm
+from .models import Document
+
+
+@login_required
+def document_list(request):
+    # 自分の文書だけを、新しい順に取り出す
+    documents = Document.objects.filter(owner=request.user).order_by('-created_at')
+    return render(request, 'documents/list.html', {'documents': documents})
+
+
+@login_required
+def document_detail(request, pk):
+    # 自分の文書の中から探す。無い場合も、他人の文書だった場合も、同じ404にする
+    document = get_object_or_404(Document, pk=pk, owner=request.user)
+    return render(request, 'documents/detail.html', {'document': document})
+
+
+@login_required
+@require_POST
+def document_delete(request, pk):
+    document = get_object_or_404(Document, pk=pk, owner=request.user)
+    title = document.title
+    services.delete_document(document)
+    messages.success(request, f'「{title}」を削除しました。')
+    return redirect('home')
 
 
 @login_required

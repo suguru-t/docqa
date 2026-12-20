@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ document.title }} | docqa{% endblock %}
+
+{% block content %}
+  <h1>{{ document.title }}</h1>
+
+  <p>アップロードした日時: {{ document.created_at|date:"Y-m-d H:i" }}</p>
+
+  {# 削除は状態を変える操作なので、リンクではなくPOSTのフォームにする #}
+  <form method="post" action="{% url 'document_delete' document.pk %}"
+        onsubmit="return confirm('この文書を削除しますか？');">
+    {% csrf_token %}
+    <button type="submit">この文書を削除する</button>
+  </form>
+
+  <h2>本文</h2>
+  <pre>{{ document.extracted_text }}</pre>
+
+  <p><a href="{% url 'home' %}">文書一覧に戻る</a></p>
+{% endblock %}

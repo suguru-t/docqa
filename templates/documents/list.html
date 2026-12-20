@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}文書一覧 | docqa{% endblock %}
+
+{% block content %}
+  <h1>文書一覧</h1>
+
+  <p><a href="{% url 'document_upload' %}">文書をアップロードする</a></p>
+
+  {% if documents %}
+    <table>
+      <thead>
+        <tr>
+          <th>タイトル</th>
+          <th>アップロードした日時</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for document in documents %}
+          <tr>
+            <td><a href="{% url 'document_detail' document.pk %}">{{ document.title }}</a></td>
+            <td>{{ document.created_at|date:"Y-m-d H:i" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>まだ文書がありません。</p>
+  {% endif %}
+{% endblock %}

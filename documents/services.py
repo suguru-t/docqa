@@ -30,6 +30,14 @@ def create_document(owner, title, uploaded_file) -> tuple[Document, bool]:
     return document, truncated
 
 
+def delete_document(document) -> None:
+    """文書を削除する。DBの行だけでなく、保存したファイルの実体も消す。"""
+    # DBの行を消しても、Djangoはファイルを自動では消さない。
+    # save=False は「ファイルを消したあと、モデルを保存し直さない」の意味。直後に行ごと消すため。
+    document.file.delete(save=False)
+    document.delete()
+
+
 def extract_text(uploaded_file) -> str:
     """アップロードされたテキストファイルの中身を、文字列にして返す。
 
