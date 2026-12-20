@@ -12,13 +12,6 @@
     <p>{{ document.memo }}</p>
   {% endif %}
 
-  {# 削除は状態を変える操作なので、リンクではなくPOSTのフォームにする #}
-  <form method="post" action="{% url 'document_delete' document.pk %}"
-        onsubmit="return confirm('この文書を削除しますか？');">
-    {% csrf_token %}
-    <button type="submit">この文書を削除する</button>
-  </form>
-
   <h2>会話</h2>
 
   <form method="post" action="{% url 'conversation_create' document.pk %}">
@@ -41,7 +34,17 @@
   {% endif %}
 
   <h2>本文</h2>
-  <pre>{{ document.extracted_text }}</pre>
+  <pre class="document-text">{{ document.extracted_text }}</pre>
+
+  <h2>削除</h2>
+  <p>文書を削除すると、この文書についての会話も一緒に消えます。</p>
+
+  {# 削除は状態を変える操作なので、リンクではなくPOSTのフォームにする #}
+  <form method="post" action="{% url 'document_delete' document.pk %}"
+        onsubmit="return confirm('この文書を削除しますか？');">
+    {% csrf_token %}
+    <button type="submit" class="danger">この文書を削除する</button>
+  </form>
 
   <p><a href="{% url 'home' %}">文書一覧に戻る</a></p>
 {% endblock %}

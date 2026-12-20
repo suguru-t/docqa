@@ -9,7 +9,7 @@
 
   {# これまでのやり取りを、古い順に出す #}
   {% for message in conversation.messages.all %}
-    <div class="message">
+    <div class="message {{ message.role }}">
       <strong>{{ message.get_role_display }}</strong>
       <pre>{{ message.content }}</pre>
     </div>
@@ -17,7 +17,7 @@
     <p>まだやり取りがありません。下の欄から質問してみてください。</p>
   {% endfor %}
 
-  <form method="post">
+  <form method="post" class="chat-form">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">送信</button>

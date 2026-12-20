@@ -5,19 +5,102 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}docqa{% endblock %}</title>
   <style>
-    /* 本文の長い行を、画面の幅で折り返す */
-    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    /* ---- 全体 ---- */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.7;
+      color: #1f2933;
+      background: #f5f6f8;
+    }
+    main { max-width: 760px; margin: 24px auto; padding: 0 16px 48px; }
+    h1 { font-size: 1.5rem; margin: 0 0 16px; }
+    h2 { font-size: 1.1rem; margin: 32px 0 12px; padding-bottom: 4px; border-bottom: 1px solid #dde1e6; }
+    a { color: #1d4ed8; }
+
+    /* ---- 上の帯（サイト名、ユーザー名、ログアウト） ---- */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 24px;
+      background: #fff;
+      border-bottom: 1px solid #dde1e6;
+    }
+    header .brand { margin-right: auto; font-size: 1.2rem; font-weight: 700; color: #1f2933; text-decoration: none; }
+    header form { margin: 0; }
+
+    /* ---- ボタン ---- */
+    button, .button {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid #1d4ed8;
+      border-radius: 6px;
+      background: #1d4ed8;
+      color: #fff;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button:hover, .button:hover { background: #1e40af; }
+    button.secondary { background: #fff; color: #1f2933; border-color: #c5cbd3; }
+    button.secondary:hover { background: #eef0f3; }
+    /* 削除のような、取り消せない操作のボタン */
+    button.danger { background: #fff; color: #b42318; border-color: #b42318; }
+    button.danger:hover { background: #fdecea; }
+
+    /* ---- 入力欄 ---- */
+    label { display: block; margin-bottom: 4px; font-weight: 600; }
+    input[type="text"], input[type="password"], textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #c5cbd3;
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+    }
+    /* 欄と欄の間をあける。上の余白を無くして、エラーの文字がすぐ下の欄にくっつくようにする */
+    form p { margin: 0 0 20px; }
+    .helptext { display: block; color: #5f6b7a; font-size: 0.875rem; }
+    /* パスワードの決まりの一覧 */
+    form ul { margin: -12px 0 20px; color: #5f6b7a; font-size: 0.875rem; }
+    .errorlist { margin: 0 0 4px; padding: 0; list-style: none; color: #b42318; font-size: 0.9rem; }
+
+    /* ---- 表（文書一覧） ---- */
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dde1e6; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #dde1e6; text-align: left; }
+    th { background: #eef0f3; font-size: 0.875rem; }
+
+    /* ---- お知らせ（アップロードしました、など） ---- */
+    .notices { margin: 0 0 16px; padding: 0; list-style: none; }
+    .notices li { margin-bottom: 8px; padding: 10px 14px; border: 1px solid #b6d0f7; border-radius: 6px; background: #e8f1fd; }
+    .notices li.success { border-color: #a6d8b4; background: #e7f6ec; }
+    .notices li.warning { border-color: #ecd28a; background: #fdf6dd; }
+    .notices li.error { border-color: #f0b4ad; background: #fdecea; }
+
+    /* ---- 文章の表示 ---- */
+    /* 長い行を、画面の幅で折り返す */
+    pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .document-text { max-height: 400px; overflow: auto; padding: 16px; border: 1px solid #dde1e6; border-radius: 8px; background: #fff; }
+
+    /* ---- チャットの吹き出し ---- */
+    .message { max-width: 85%; margin: 0 0 12px; padding: 10px 14px; border: 1px solid #dde1e6; border-radius: 12px; background: #fff; }
+    /* 自分の質問は、右に寄せて色を変える */
+    .message.user { margin-left: auto; border-color: #bfd3f8; background: #dbeafe; }
+    .message strong { display: block; color: #5f6b7a; font-size: 0.8rem; }
+    .chat-form { margin-top: 24px; }
   </style>
 </head>
 <body>
   <header>
-    <strong>docqa</strong>
+    <a class="brand" href="{% url 'home' %}">docqa</a>
 
     {% if user.is_authenticated %}
       <span>{{ user.username }}</span>
       <form method="post" action="{% url 'logout' %}">
         {% csrf_token %}
-        <button type="submit">ログアウト</button>
+        <button type="submit" class="secondary">ログアウト</button>
       </form>
     {% else %}
       <a href="{% url 'login' %}">ログイン</a>
@@ -28,9 +111,9 @@
   <main>
     {# ビューが messages で登録したお知らせを、次に表示するページで一度だけ出す #}
     {% if messages %}
-      <ul>
+      <ul class="notices">
         {% for message in messages %}
-          <li>{{ message }}</li>
+          <li class="{{ message.tags }}">{{ message }}</li>
         {% endfor %}
       </ul>
     {% endif %}

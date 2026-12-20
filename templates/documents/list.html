@@ -5,7 +5,7 @@
 {% block content %}
   <h1>文書一覧</h1>
 
-  <p><a href="{% url 'document_upload' %}">文書をアップロードする</a></p>
+  <p><a class="button" href="{% url 'document_upload' %}">文書をアップロードする</a></p>
 
   {% if documents %}
     <table>
