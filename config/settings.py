@@ -114,13 +114,23 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'ja'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Tokyo'
 
 USE_I18N = True
 
 USE_TZ = True
+
+
+# ログイン
+# 値はURLの名前（urls.py の name=）で指定する。
+
+# 未ログインでログイン必須のページを開いたときの移動先
+LOGIN_URL = 'login'
+
+# ログインに成功したあとの移動先
+LOGIN_REDIRECT_URL = 'home'
 
 
 # Static files (CSS, JavaScript, Images)

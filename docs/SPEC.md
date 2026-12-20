@@ -37,6 +37,7 @@ Djangoの学習と、ポートフォリオとしての公開を目的とする�
 | テスト | Django標準のテスト（`manage.py test`） |
 | 依存管理 | `pyproject.toml` |
 | 設定値 | 環境変数。手元では `.env` から読む |
+| 言語と時刻 | 表示は日本語（`LANGUAGE_CODE = 'ja'`）、日本時間（`TIME_ZONE = 'Asia/Tokyo'`）。DBにはUTCで保存する |
 | LLM | 提供元は未定。手順4で作者に確認する |
 
 ## 4. ディレクトリ構成

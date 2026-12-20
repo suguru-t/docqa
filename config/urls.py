@@ -17,7 +17,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
+from accounts import views as accounts_views
+
 urlpatterns = [
+    # 仮のトップページ。手順2で文書一覧に置き換える
+    path('', accounts_views.home, name='home'),
     path('admin/', admin.site.urls),
     # 'accounts/' で始まるURLは accounts/urls.py に任せる
     path('accounts/', include('accounts.urls')),
