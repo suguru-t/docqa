@@ -132,6 +132,9 @@ LOGIN_URL = 'login'
 # ログインに成功したあとの移動先
 LOGIN_REDIRECT_URL = 'home'
 
+# ログアウトしたあとの移動先
+LOGOUT_REDIRECT_URL = 'login'
+
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
