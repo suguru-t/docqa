@@ -7,7 +7,7 @@ class ExtractionError(Exception):
     """ファイルから本文を取り出せなかったときに投げる。"""
 
 
-def create_document(owner, title, uploaded_file) -> tuple[Document, bool]:
+def create_document(owner, title, uploaded_file, memo='') -> tuple[Document, bool]:
     """アップロードされたファイルから Document を作って保存する。
 
     返すのは (保存した文書, 本文を上限で切ったかどうか) の組。
@@ -24,6 +24,7 @@ def create_document(owner, title, uploaded_file) -> tuple[Document, bool]:
         owner=owner,
         # タイトルが空欄なら、ファイル名を使う
         title=title or uploaded_file.name[:200],
+        memo=memo,
         file=uploaded_file,
         extracted_text=text,
     )

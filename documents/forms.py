@@ -13,6 +13,12 @@ class DocumentUploadForm(forms.Form):
         required=False,
         help_text='空欄のときは、ファイル名をタイトルにします。',
     )
+    memo = forms.CharField(
+        label='メモ',
+        max_length=500,
+        required=False,
+        widget=forms.Textarea(attrs={'rows': 3}),
+    )
     file = forms.FileField(
         label='ファイル',
         help_text='.txt か .md のファイル。1MBまで。',

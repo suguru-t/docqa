@@ -7,6 +7,11 @@
 
   <p>アップロードした日時: {{ document.created_at|date:"Y-m-d H:i" }}</p>
 
+  {% if document.memo %}
+    <h2>メモ</h2>
+    <p>{{ document.memo }}</p>
+  {% endif %}
+
   {# 削除は状態を変える操作なので、リンクではなくPOSTのフォームにする #}
   <form method="post" action="{% url 'document_delete' document.pk %}"
         onsubmit="return confirm('この文書を削除しますか？');">

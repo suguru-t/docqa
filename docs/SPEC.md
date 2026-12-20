@@ -90,6 +90,7 @@ docqa/
 |---|---|---|
 | owner | ForeignKey(User) | on_delete=CASCADE |
 | title | CharField(200) | 未入力ならファイル名を使う |
+| memo | TextField | 空でもよい。アップロード時に書くひとことメモ（入力は500文字まで） |
 | file | FileField | upload_to="documents/" |
 | extracted_text | TextField | アップロード時に抽出して保存 |
 | created_at | DateTimeField | auto_now_add |

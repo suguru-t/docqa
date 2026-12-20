@@ -6,6 +6,7 @@ class Document(models.Model):
     # 文書の持ち主。ユーザーが削除されたら、その人の文書も一緒に削除する
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     title = models.CharField(max_length=200)
+    memo = models.TextField(blank=True)
     # ファイルの実体は MEDIA_ROOT/documents/ に保存され、DBにはその場所だけが入る
     file = models.FileField(upload_to='documents/')
     # アップロード時にファイルから取り出した本文。LLMにはこれを渡す

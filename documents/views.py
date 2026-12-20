@@ -48,6 +48,7 @@ def upload(request):
                 document, truncated = services.create_document(
                     owner=request.user,
                     title=form.cleaned_data['title'],
+                    memo=form.cleaned_data['memo'],
                     uploaded_file=form.cleaned_data['file'],
                 )
             except services.ExtractionError as error:
