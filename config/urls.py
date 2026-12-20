@@ -26,4 +26,6 @@ urlpatterns = [
     # 'accounts/' で始まるURLは accounts/urls.py に任せる
     path('accounts/', include('accounts.urls')),
     path('documents/', include('documents.urls')),
+    # 会話のURL。/documents/<id>/conversations/new/ と /conversations/<id>/
+    path('', include('chat.urls')),
 ]

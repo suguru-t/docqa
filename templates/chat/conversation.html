@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ conversation.document.title }} の会話 | docqa{% endblock %}
+
+{% block content %}
+  <h1>{{ conversation.document.title }} の会話</h1>
+
+  <p><a href="{% url 'document_detail' conversation.document.pk %}">文書に戻る</a></p>
+
+  {# これまでのやり取りを、古い順に出す #}
+  {% for message in conversation.messages.all %}
+    <div class="message">
+      <strong>{{ message.get_role_display }}</strong>
+      <pre>{{ message.content }}</pre>
+    </div>
+  {% empty %}
+    <p>まだやり取りがありません。下の欄から質問してみてください。</p>
+  {% endfor %}
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">送信</button>
+  </form>
+{% endblock %}

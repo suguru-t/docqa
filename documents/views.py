@@ -19,7 +19,13 @@ def document_list(request):
 def document_detail(request, pk):
     # 自分の文書の中から探す。無い場合も、他人の文書だった場合も、同じ404にする
     document = get_object_or_404(Document, pk=pk, owner=request.user)
-    return render(request, 'documents/detail.html', {'document': document})
+    # この文書についての会話を、新しい順に取り出す
+    conversations = document.conversation_set.order_by('-created_at')
+    return render(
+        request,
+        'documents/detail.html',
+        {'document': document, 'conversations': conversations},
+    )
 
 
 @login_required

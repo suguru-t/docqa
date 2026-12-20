@@ -14,6 +14,27 @@
     <button type="submit">この文書を削除する</button>
   </form>
 
+  <h2>会話</h2>
+
+  <form method="post" action="{% url 'conversation_create' document.pk %}">
+    {% csrf_token %}
+    <button type="submit">新しい会話を始める</button>
+  </form>
+
+  {% if conversations %}
+    <ul>
+      {% for conversation in conversations %}
+        <li>
+          <a href="{% url 'conversation_detail' conversation.pk %}">
+            {{ conversation.created_at|date:"Y-m-d H:i" }} に始めた会話
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>まだ会話がありません。</p>
+  {% endif %}
+
   <h2>本文</h2>
   <pre>{{ document.extracted_text }}</pre>
 
