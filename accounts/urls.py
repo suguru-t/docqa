@@ -1,7 +1,10 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path
 
+from . import views
+
 urlpatterns = [
+    path('signup/', views.signup, name='signup'),
     # ログインの処理はDjango標準のビューに任せ、テンプレートだけ自分のものを指定する
     path(
         'login/',

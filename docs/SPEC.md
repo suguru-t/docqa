@@ -57,7 +57,6 @@ docqa/
 │   ├── urls.py
 │   └── wsgi.py
 ├── accounts/
-│   ├── forms.py
 │   ├── urls.py
 │   ├── views.py
 │   └── tests/
