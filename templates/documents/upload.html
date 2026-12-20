@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}文書のアップロード | docqa{% endblock %}
+
+{% block content %}
+  <h1>文書のアップロード</h1>
+
+  {# ファイルを送るフォームには enctype の指定が必要 #}
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">アップロード</button>
+  </form>
+
+  <p><a href="{% url 'home' %}">戻る</a></p>
+{% endblock %}

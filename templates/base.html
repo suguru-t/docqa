@@ -22,6 +22,15 @@
   </header>
 
   <main>
+    {# ビューが messages で登録したお知らせを、次に表示するページで一度だけ出す #}
+    {% if messages %}
+      <ul>
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
     {% block content %}{% endblock %}
   </main>
 </body>

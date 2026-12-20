@@ -146,6 +146,13 @@ STATIC_URL = 'static/'
 # アップロードされたファイルの保存先
 MEDIA_ROOT = BASE_DIR / 'media'
 
+# アップロードできるファイルの大きさの上限（1MB）
+DOCUMENT_MAX_UPLOAD_BYTES = 1024 * 1024
+
+# 保存する本文の文字数の上限。これより長い分は切り捨てる。
+# 文書の全文をLLMに渡すので、長すぎるとLLMが受け取れる量を超える。
+DOCUMENT_MAX_TEXT_CHARS = 50_000
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration

@@ -25,4 +25,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     # 'accounts/' で始まるURLは accounts/urls.py に任せる
     path('accounts/', include('accounts.urls')),
+    path('documents/', include('documents.urls')),
 ]

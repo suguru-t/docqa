@@ -1,5 +1,33 @@
+from django.conf import settings
+
+from .models import Document
+
+
 class ExtractionError(Exception):
     """ファイルから本文を取り出せなかったときに投げる。"""
+
+
+def create_document(owner, title, uploaded_file) -> tuple[Document, bool]:
+    """アップロードされたファイルから Document を作って保存する。
+
+    返すのは (保存した文書, 本文を上限で切ったかどうか) の組。
+    本文を読み取れないときは ExtractionError を投げ、何も保存しない。
+    """
+    text = extract_text(uploaded_file)
+
+    limit = settings.DOCUMENT_MAX_TEXT_CHARS
+    truncated = len(text) > limit
+    if truncated:
+        text = text[:limit]
+
+    document = Document.objects.create(
+        owner=owner,
+        # タイトルが空欄なら、ファイル名を使う
+        title=title or uploaded_file.name[:200],
+        file=uploaded_file,
+        extracted_text=text,
+    )
+    return document, truncated
 
 
 def extract_text(uploaded_file) -> str:

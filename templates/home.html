@@ -3,4 +3,5 @@
 {% block content %}
   <h1>ようこそ</h1>
   <p>{{ user.username }} さんとしてログインしています。</p>
+  <p><a href="{% url 'document_upload' %}">文書をアップロードする</a></p>
 {% endblock %}
